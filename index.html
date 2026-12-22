@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ichor One earphones</title>
+<meta name="claude:search" content="Promotional website for Ichor One, a fictional pair of wireless in-ear headphones with magnetic black liquid behind glass. A 3D earbud follows the scroll, its ferrofluid spikes move to a demo track and to the cursor, and the parts pull apart in an exploded view. Visitors mute stems, pick a finish and fill a pretend bag. Hot red, black and silver. Also: earbuds landing page, product launch page, ferrofluid visualiser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* One fixed palette in both themes. Layers: section colour, wordmark (0), 3D stage (1), text (2), sound button (5) */
+:root{color-scheme:light;--red:#ff2a3c;--black:#000;--silver:#cfd3d8;--white:#fff;--g:max(4vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:#000}
+body{margin:0;background:var(--red);color:#000;font:500 17px/1.5 "Host Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+h2{font-size:clamp(44px,7.4vw,116px);line-height:.92;font-weight:600;letter-spacing:-.036em;text-wrap:balance}
+p{max-width:46ch;text-wrap:pretty}
+a{color:inherit}
+canvas{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section,footer{position:relative;padding:0 var(--g)}
+.t{position:relative;z-index:2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 26px;border:0;border-radius:27px;background:#000;color:#fff;font:inherit;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#2a2a2d}
+.btn.w{background:#fff;color:#000}.btn.w:hover{background:#dfe1e4}
+.ic{width:14px;height:14px;flex:none;background:currentColor;clip-path:polygon(8% 0,100% 50%,8% 100%)}
+.playing .ic{clip-path:polygon(0 0,34% 0,34% 100%,0 100%,0 0,66% 0,100% 0,100% 100%,66% 100%,66% 0)}
+#stage{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none}
+
+nav{display:flex;align-items:center;gap:0 28px;min-height:84px;padding-right:250px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+#dock{position:fixed;z-index:5;top:20px;right:var(--g);display:flex;gap:8px}
+#dock .btn{box-shadow:inset 0 0 0 1.5px #00000026;min-height:44px;padding:0 18px;font-size:16px}
+
+.hero{height:100svh;min-height:600px;display:flex;flex-direction:column;justify-content:space-between}
+.mark{position:absolute;z-index:0;left:0;top:0;width:100%;height:100%}
+.low{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px;padding-bottom:max(3.4vw,24px)}
+.low h1{font-size:clamp(18px,1.6vw,23px);line-height:1.35;font-weight:500;max-width:30ch;text-wrap:pretty}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+
+.liquid{background:var(--black);color:#fff;min-height:135svh;display:flex;align-items:center;padding-block:14svh}
+.liquid .t{width:min(42%,560px)}
+.liquid p{margin-top:28px}
+.stems{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:40px;max-width:480px}
+.stems button{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 18px;border:0;border-radius:14px;background:#1c1c1f;color:#fff;font:inherit;font-weight:600;line-height:1;cursor:pointer}
+.stems button::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(var(--l,0));transform-origin:0 0}
+.stems span{position:relative}
+.stems [aria-pressed=false]{background:none;box-shadow:inset 0 0 0 1.5px #4a4a50;color:#a9abb1}
+.hint{font-size:15px;color:#b9bbc1;margin-top:14px!important}
+
+.parts{background:var(--silver);height:260svh}
+#inside{position:absolute;top:68svh}
+.pin{position:sticky;top:0;height:100svh;padding-top:clamp(84px,12svh,120px)}
+.parts h2{font-size:clamp(38px,5.4vw,84px)}
+#parts{list-style:none}
+#parts li{position:absolute;left:0;top:0;width:clamp(120px,12.5vw,190px);font-size:15px;line-height:1.35}
+#parts b{display:block;font-size:17px;font-weight:600}
+#parts i{position:absolute;left:0;top:0;width:1.5px;background:#000}
+
+.quiet{background:var(--white);min-height:150svh;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.quiet h2{width:32%}.quiet p{width:25%}
+.quiet h2{font-size:clamp(40px,5.6vw,88px)}
+
+.buy{background:var(--red);min-height:120svh;display:flex;align-items:center;justify-content:flex-end;padding-block:12svh}
+.buy .t{width:min(42%,520px)}
+.fin{border:0;margin:36px 0 0;padding:0;display:grid;gap:8px}
+.fin legend{padding:0;margin-bottom:10px}
+.fin label{position:relative;display:flex;align-items:center;gap:14px;min-height:62px;padding:0 18px 0 12px;border-radius:14px;background:#e01d30;cursor:pointer;font-weight:600}
+.fin label:has(:checked){background:#000;color:#fff}
+.fin label:has(:focus-visible){outline:3px solid #000;outline-offset:3px}
+.fin input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.fin i{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 1.5px #ffffff40}
+.fin span{margin-left:auto;font-weight:500;font-size:15px}
+.pay{display:flex;align-items:center;gap:22px;margin-top:26px}
+.pay strong{font-size:44px;line-height:1;letter-spacing:-.04em;font-weight:600}
+#said{min-height:1.5em;margin-top:14px}
+
+.spec{background:var(--black);color:#fff;padding-block:clamp(72px,11vw,160px)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+.nums dt{font-size:clamp(56px,9.2vw,148px);line-height:.85;letter-spacing:-.06em;font-weight:600;white-space:nowrap}
+.nums dt small{font-size:.36em;letter-spacing:-.02em;margin-left:.12em}
+.nums dd{margin-top:16px;color:#b9bbc1}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px);margin-top:clamp(64px,9vw,130px)}
+.spec h3{font-size:28px;letter-spacing:-.03em;font-weight:600;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:14px 0;border-top:1px solid #333338;font-weight:500}
+th{width:36%;padding-right:16px;color:#b9bbc1}
+details{border-top:1px solid #333338}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:55px;cursor:pointer;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor 0 0) 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 50%/2px 100% no-repeat}
+details[open] summary::after{background:linear-gradient(currentColor 0 0) 50%/100% 2px no-repeat}
+details p{padding-bottom:20px;color:#d5d7dc}
+
+footer{background:var(--black);color:#fff;padding-bottom:36px}
+footer .mark{position:relative;height:31vw}
+footer .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;color:#b9bbc1;font-size:15px}
+
+dialog{width:min(440px,calc(100vw - 32px));border:0;padding:28px;border-radius:22px;background:#fff;color:#000}
+dialog::backdrop{background:#000000b8}
+dialog h2{font-size:38px}
+dialog ul{list-style:none;margin:20px 0}
+dialog li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #d9dbdf}
+dialog li span{flex:1}
+dialog li button{width:44px;height:44px;border:0;border-radius:22px;background:#e9eaed;font:inherit;font-weight:600;color:#000;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-weight:600;margin-bottom:16px}.tot[hidden]{display:none}
+dialog .btn{width:100%;margin-top:22px}
+
+@media(max-width:820px){
+  nav{min-height:78px;padding-right:0}nav a{display:none}
+  #dock{top:16px;left:var(--g);justify-content:space-between}
+  .low{flex-direction:column;align-items:stretch;gap:18px;padding-bottom:26px}
+  .low h1{font-size:18px;max-width:34ch}.btn{padding:0 20px}.cta{justify-content:flex-start}
+  .liquid{min-height:150svh;align-items:flex-end}.liquid .t{width:100%}.stems{margin-top:26px}
+  #parts li{width:44%;font-size:13px;line-height:1.3}#parts b{font-size:15px}
+  .quiet{min-height:max(100svh,640px);flex-direction:column;justify-content:space-between;align-items:flex-start;padding-block:92px 36px}.quiet h2,.quiet p{width:auto}
+  .buy{align-items:flex-end;min-height:140svh;padding-bottom:9svh}.buy .t{width:100%}
+  .nums{grid-template-columns:1fr 1fr;gap:44px 20px}.nums dt{font-size:20vw}.duo{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.flat #stage{display:none}
+.flat #inside{top:0}.flat .parts{height:auto;padding-bottom:80px}.flat .pin{position:static;height:auto}
+.flat #parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px;margin-top:48px}.flat #parts li{position:static;width:auto}.flat #parts i{display:none}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="dock">
+  <button class="btn w" data-play aria-pressed="false"><i class="ic"></i><span>Sound off</span></button>
+  <button class="btn w" id="bagbtn">Bag <span id="count">0</span></button>
+</div>
+
+<main>
+<section class="hero" id="top">
+  <canvas class="mark" id="mark" aria-hidden="true"></canvas>
+  <nav class="t" aria-label="Main"><a href="#liquid">The liquid</a><a href="#inside">Inside</a><a href="#quiet">Quiet</a><a href="#specs">Specs</a></nav>
+  <div class="low t">
+    <h1><strong>Ichor One.</strong> Wireless earphones with black magnetic liquid behind glass. Music makes it move. So do you.</h1>
+    <div class="cta"><button class="btn" data-play aria-pressed="false"><i class="ic"></i><span>Play the demo</span></button><a class="btn w" href="#buy">Buy for £249</a></div>
+  </div>
+</section>
+
+<section class="liquid" id="liquid">
+  <div class="t">
+    <h2>It's not a screen. It's a liquid.</h2>
+    <p>Ferrofluid is oil packed with magnetic particles ten nanometres wide. NASA made it in 1963 to steer rocket fuel, and good speakers have hidden a few drops around their coils since the seventies.</p>
+    <p>We put it on the outside and gave it a coil of its own. Kick and bass lift the middle. Synths and cymbals raise the edge.</p>
+    <div class="stems" id="stems" role="group" aria-label="Tracks in the demo"></div>
+    <p class="hint">Mute a track and watch which spikes drop.</p>
+  </div>
+</section>
+
+<section class="parts" id="takeapart">
+  <span id="inside"></span>
+  <div class="pin" id="pin">
+    <h2 class="t">Seven parts,<br>one of them wet</h2>
+    <ul id="parts" class="t" style="position:static">
+      <li data-p="tip"><b>Ear tip</b>Soft silicone, four sizes</li>
+      <li data-p="shell"><b>Shell</b>Machined aluminium, holds the battery</li>
+      <li data-p="driver"><b>Driver</b>10 mm, carbon-coated cone</li>
+      <li data-p="magnet"><b>Magnet</b>Neodymium, shared by driver and liquid</li>
+      <li data-p="coil"><b>Liquid coil</b>Copper, carries the music as a field</li>
+      <li data-p="liquid"><b>Ferrofluid</b>0.08 ml, sealed for life</li>
+      <li data-p="dome"><b>Dome</b>Sapphire, scratch-proof to a set of keys</li>
+    </ul>
+  </div>
+</section>
+
+<section class="quiet" id="quiet">
+  <h2 class="t">This is what quiet looks like</h2>
+  <p class="t">Six microphones cancel up to 46 dB of the world around you. With nothing left to hear, the liquid lies flat. If the demo was playing, this is where it went.</p>
+</section>
+
+<section class="buy" id="buy">
+  <div class="t">
+    <h2>Pick a pair</h2>
+    <fieldset class="fin" id="fins"><legend>The liquid only comes in black. The shell comes in three.</legend></fieldset>
+    <div class="pay"><strong>£249</strong><button class="btn" id="add">Add to bag</button></div>
+    <p id="said" role="status"></p>
+  </div>
+</section>
+
+<section class="spec" id="specs">
+  <div class="t">
+    <dl class="nums">
+      <div><dt>8<small>h</small></dt><dd>on one charge, liquid moving</dd></div>
+      <div><dt>32<small>h</small></dt><dd>with the case</dd></div>
+      <div><dt>6.1<small>g</small></dt><dd>per earphone</dd></div>
+      <div><dt>5<small>min</small></dt><dd>charging buys another hour</dd></div>
+    </dl>
+    <div class="duo">
+      <div>
+        <h3>The rest of it</h3>
+        <table><tbody>
+          <tr><th scope="row">Range</th><td>6 Hz to 40 kHz</td></tr>
+          <tr><th scope="row">Wireless</th><td>Bluetooth 5.4 with AAC, LDAC and LC3, two devices at once</td></tr>
+          <tr><th scope="row">Controls</th><td>Tap the glass to pause, hold it to let the world in</td></tr>
+          <tr><th scope="row">Water</th><td>IP54, fine in rain and sweat</td></tr>
+          <tr><th scope="row">Case</th><td>Black aluminium puck, USB-C and wireless charging</td></tr>
+          <tr><th scope="row">In the box</th><td>Two earphones, case, tips in XS, S, M and L, USB-C cable</td></tr>
+          <tr><th scope="row">Guarantee</th><td>Three years, liquid included</td></tr>
+        </tbody></table>
+      </div>
+      <div>
+        <h3>Fair questions</h3>
+        <details open><summary>Nobody sees their own ears. Why bother?</summary><p>Everyone else sees them. And they sit on your desk, dancing, for the rest of the day.</p></details>
+        <details><summary>Can it leak?</summary><p>The dome is bonded, not screwed. If you do manage to crack one, the liquid is a drop of oil: it stains, it doesn't burn.</p></details>
+        <details><summary>Does the liquid eat the battery?</summary><p>It takes about forty minutes off a charge. Turn it off in the app and it settles flat.</p></details>
+        <details><summary>Will the magnet wipe my cards?</summary><p>No. It's no stronger than the one in any other earphone, and the case is shielded.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <canvas class="mark" id="mark2" aria-hidden="true"></canvas>
+  <div class="t"><span>Ichor is a made-up brand. The product, prices and figures are invented.</span><a href="#top">Back to top</a></div>
+</footer>
+
+<dialog id="bag" aria-labelledby="bagt">
+  <h2 id="bagt">Your bag</h2><ul id="lines"></ul>
+  <div class="tot" id="tot"><span>Total</span><span id="sum"></span></div>
+  <p id="note"></p><button class="btn" id="close">Keep looking</button>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script src="track.js"></script>
+<script src="mark.js"></script>
+<script src="bud.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
