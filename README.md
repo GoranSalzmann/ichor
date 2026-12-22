@@ -2,6 +2,8 @@
 
 A promotional site for a made-up pair of in-ear headphones with a pool of ferrofluid behind glass. The liquid spikes to a demo track and gathers under your cursor.
 
+**[See it live](https://goransalzmann.github.io/ichor/)** (turn your sound on)
+
 ![The opening screen: a 3D earbud standing in for the O in ICHOR](preview.jpg)
 
 Ichor is a fictional brand. The product, prices and figures are invented.
